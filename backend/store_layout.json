@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "id": "entrance",
+      "name": "Store Entrance",
+      "type": "entry",
+      "x": 46,  
+      "y": 49   
+    },
+    {
+      "id": "aisle_1",
+      "name": "Aisle 1 - Promotions",
+      "type": "pantry", 
+      "x": 253,
+      "y": 59
+    },
+    {
+      "id": "aisle_2",
+      "name": "Aisle 2 - Home Goods",
+      "type": "pantry",
+      "x": 271,
+      "y": 231
+    },
+    {
+      "id": "aisle_3",
+      "name": "Aisle 3 - Snacks",
+      "type": "snacks",
+      "x": 259,
+      "y": 414
+    },
+    {
+      "id": "aisle_4",
+      "name": "Aisle 4 - Frozen & Dairy",
+      "type": "frozen",
+      "x": 536,
+      "y": 292
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "type": "exit",
+      "x": 833,
+      "y": 76
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "optimal_node_order": [
+    "entrance",
+    "aisle_1",
+    "aisle_2",
+    "aisle_3",
+    "checkout"
+  ]
+}

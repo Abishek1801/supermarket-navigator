@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live In-Store Tracking Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #map-container {
+            /* ===================================================================== */
+            /* === IMPORTANT: SET THESE DIMENSIONS TO MATCH YOUR BLUEPRINT.PNG === */
+            width: 960px; 
+            height: 540px;
+            /* ===================================================================== */
+            
+            position: relative;
+            border: 3px solid #555;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            background-image: url('blueprint.png'); /* The name of your blueprint file */
+            background-size: 100% 100%; /* Stretches the image to fit the container */
+        }
+
+        canvas {
+            /* This makes the canvas sit directly on top of the background image */
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Live In-Store Tracking Demo</h1>
+    <p>The dot will appear and move in real-time as the person is tracked by the camera.</p>
+
+    <div id="map-container">
+        <!-- This canvas is where we will draw the moving user dot -->
+        <canvas id="dot-canvas"></canvas>
+    </div>
+
+<script>
+    // --- 1. SETUP THE CANVAS ---
+    const mapContainer = document.getElementById('map-container');
+    const dotCanvas = document.getElementById('dot-canvas');
+    const dotCtx = dotCanvas.getContext('2d');
+
+    // Make the canvas the same size as its container (and your blueprint image)
+    dotCanvas.width = mapContainer.clientWidth;
+    dotCanvas.height = mapContainer.clientHeight;
+    
+    console.log("Frontend ready. Awaiting live tracking data...");
+
+    // --- 2. FUNCTION TO DRAW THE USER'S DOT ---
+    function drawDot(x, y) {
+        // Clear the entire canvas to erase the old dot's position
+        dotCtx.clearRect(0, 0, dotCanvas.width, dotCanvas.height);
+        
+        // --- Draw the main dot (the "You are here" marker) ---
+        dotCtx.beginPath();
+        dotCtx.arc(x, y, 12, 0, 2 * Math.PI); // A circle with a 12px radius
+        dotCtx.fillStyle = '#FF4136'; // A nice, bright red color
+        dotCtx.fill();
+        
+        // --- Add a white border for better visibility ---
+        dotCtx.beginPath();
+        dotCtx.arc(x, y, 12, 0, 2 * Math.PI);
+        dotCtx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        dotCtx.lineWidth = 3;
+        dotCtx.stroke();
+    }
+
+    // --- 3. SETUP THE LIVE WEBSOCKET CONNECTION ---
+    function setupWebSocket() {
+        console.log("Attempting to connect to WebSocket server...");
+        // This URL must match the one your FastAPI server is running on
+        const socket = new WebSocket('ws://127.0.0.1:8000/ws/track');
+
+        // This function is called when the connection is successfully opened
+        socket.onopen = () => {
+            console.log("✅ WebSocket connection established successfully.");
+        };
+
+        // This is the most important part:
+        // This function is called every time the server sends us a new coordinate
+        socket.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            // We received a new location, so we call our function to draw the dot
+            drawDot(data.x, data.y);
+        };
+
+        // This function is called if the connection is closed
+        socket.onclose = () => {
+            console.warn("WebSocket connection closed. Attempting to reconnect in 3 seconds...");
+            // Automatically try to reconnect after 3 seconds for a robust demo
+            setTimeout(setupWebSocket, 3000);
+        };
+        
+        // This function is called if there's a connection error
+        socket.onerror = (error) => {
+            console.error("❌ WebSocket error:", error);
+        }
+    }
+
+    // --- 4. START THE APPLICATION ---
+    // As soon as the page loads, start listening for live updates.
+    setupWebSocket();
+
+</script>
+</body>
+</html>
