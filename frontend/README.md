@@ -221,18 +221,8 @@ This repo is best described as a strong hackathon prototype:
 - no unified workspace tooling
 - not production-ready out of the box
 
-## Portfolio Framing
-
-This repository is useful as a portfolio piece because it shows:
-
-- full-stack system design
-- multi-service backend architecture
-- React and React Native frontend work
-- MongoDB data modeling
-- rapid prototyping for product demos
-
 ## Security and Secrets
 
 - Do not commit `.env` files.
 - Do not commit real API secrets or database credentials.
-- This repo is intended for local demo and portfolio use.
+- This repo is intended for local demo and reference use.

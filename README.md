@@ -51,8 +51,6 @@ It demonstrates:
 - WebSocket streaming of live position updates
 - blueprint visualization for shopper tracking
 
-The CV backend is the strongest technical part of the project for a computer vision portfolio.
-
 ## Frontend
 
 The `frontend/` folder contains the application stack that supports the overall product idea.
@@ -64,8 +62,6 @@ It includes:
 - a retailer API for discounts
 - a React admin dashboard
 - an Expo mobile app
-
-This side of the repo shows the broader product and system design around the CV concept.
 
 ## How the Two Parts Fit Together
 
@@ -81,16 +77,7 @@ The frontend demonstrates the shopper and admin experience layer:
 - how products are surfaced
 - how promotions and discounts affect the experience
 
-Together, they form a more complete supermarket navigation concept than either project alone.
-
-## Recommended Portfolio Positioning
-
-If you present this project in a portfolio or interview, the cleanest framing is:
-
-1. You built a CV prototype that localizes a shopper on a store map.
-2. You also built the supporting product stack around the idea.
-3. The CV backend is the technical centerpiece.
-4. The frontend shows product thinking and end-to-end system design.
+Together, they form a single supermarket navigation prototype with a CV backend and an application frontend.
 
 ## Local Development
 
@@ -101,4 +88,4 @@ See the local setup details inside each folder:
 
 ## Status
 
-This is a hackathon-era prototype that has now been reorganized into a single root project structure for cleaner development and presentation.
+This is a hackathon-era prototype that has been reorganized into a single root project structure.

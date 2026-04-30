@@ -124,15 +124,6 @@ python3 visual_calibrator.py
 - YOLO weights are downloaded on first run and are also gitignored.
 - The route-planning endpoint uses cached mock LLM output because this was designed as a fast hackathon demo.
 
-## Recommended Demo Narrative
-
-If you are presenting this as a computer vision project, the strongest story is:
-
-1. A person is detected in the video feed.
-2. Their physical location is projected onto a 2D store map.
-3. The system streams that position in real time to a frontend.
-4. This creates a foundation for indoor navigation, shopper assistance, and route optimization.
-
 ## Limitations
 
 - Single-person demo assumptions.
@@ -141,9 +132,9 @@ If you are presenting this as a computer vision project, the strongest story is:
 - No production deployment packaging.
 - The path-generation portion is partly mocked for demo speed.
 
-## Why This Project Matters
+## Main Concepts
 
-This repo demonstrates practical CV concepts that are valuable beyond a hackathon:
+This backend uses:
 
 - object detection
 - coordinate transformation
@@ -154,4 +145,4 @@ This repo demonstrates practical CV concepts that are valuable beyond a hackatho
 
 ## License
 
-This project is provided for portfolio and demo purposes.
+This project is provided for demo and reference purposes.
